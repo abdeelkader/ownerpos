@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="apple-touch-icon" href="apple-touch-icon-180.png"><meta name="apple-mobile-web-app-title" content="cashmove"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#090a10">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png"><meta name="apple-mobile-web-app-title" content="cashmove">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d0f16">
 <title>Shop data</title>
 <style>
 :root{--bg:#090a10;--pan:#11131c;--pan2:#1a1d2b;--line:#23273a;--tx:#f0f2fa;--mut:#7f86a3;--acc:#4f5bff;--grn:#18c47c;--red:#f0455a;--yel:#f5b02e}
@@ -149,22 +151,39 @@ html[data-theme="light"] .brand.hasLogo{background:#0d0f16;border-radius:12px;pa
 .kp b{display:block;color:var(--tx);font-size:22px;margin-bottom:2px;letter-spacing:-.02em}
 
 
-html,body{height:auto;overflow:auto}
-body{user-select:auto;-webkit-user-select:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#lg{display:flex;min-height:100vh;align-items:center;padding:16px}
-#lg form{width:100%;max-width:420px;margin:0 auto;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
-#lg h1{font-size:22px}#lg p{color:var(--mut);font-size:13px}
-#lg input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
-.go{background:var(--acc);color:#fff;border-radius:12px;padding:14px;font-weight:700}
+*{min-width:0}
+html,body{height:100%;max-width:100%;overflow:hidden;overscroll-behavior:none}
+body{user-select:auto;-webkit-user-select:auto}
+#lg{display:flex;height:100%;align-items:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+#lg form{width:100%;max-width:420px;margin:0 auto;background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px}
+#lg h1{font-size:24px}#lg p{color:var(--mut);font-size:14px}
+#lg input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
+.go{background:var(--acc);color:#fff;border-radius:14px;padding:15px;font-weight:700;font-size:16px}
 .er{color:#ff8f9e;font-size:13px;min-height:18px}
-.bar0{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0d0f16;position:sticky;top:0;z-index:5}
+#app{display:flex;flex-direction:column;height:100%;height:100dvh}
+.bar0{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:#0d0f16;border-bottom:1px solid var(--line)}
 .bar0 h2{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar0 .r{display:flex;gap:8px;align-items:center}
-#main{padding:14px;max-width:1100px;margin:0 auto}
-#so{color:var(--mut);font-size:13px;padding:8px 10px}
-.row2,[data-a=salesticket],[data-a=dexport]{display:none!important}
-.snav{margin:0 -14px;padding:0 14px 4px}.snav button{white-space:nowrap;flex:none;padding:10px 14px}
-@media(max-width:600px){.hero{padding:20px 18px}.bars{height:150px;margin-top:18px}.pn{padding:16px}.dgrid{grid-template-columns:1fr}}
+.bar0 .r{display:flex;gap:6px;align-items:center;flex:none}
+#so{color:var(--mut);font-size:13px;padding:8px}
+#main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px}
+#nv{flex:none;display:flex;overflow-x:auto;background:#0d0f16;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;scrollbar-width:none}
+#nv::-webkit-scrollbar{display:none}
+#nv button{flex:1 0 auto;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 8px;border-radius:12px;color:var(--mut);font-size:11px;font-weight:600}
+#nv button i{font-style:normal;font-size:19px;line-height:1}
+#nv .act{background:#1b2050;color:var(--tx)}
+.snav,.row2,[data-a=salesticket],[data-a=dexport]{display:none!important}
+.set{display:block}
+.hero{padding:20px 18px;border-radius:20px}.hero .big{font-size:clamp(34px,11vw,54px)}
+.bars{height:150px;margin-top:18px}
+.kp{grid-template-columns:1fr 1fr;gap:10px}.kp div{padding:14px}.kp b{font-size:20px}
+.dgrid{grid-template-columns:1fr;gap:12px}.pn{padding:16px;border-radius:16px}
+.dhead h3{font-size:17px}
+.dt-wrap{border:0;overflow:visible}
+.dt thead{display:none}.dt,.dt tbody{display:block}
+.dt tr{display:block;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px}
+.dt td{display:flex;justify-content:space-between;gap:14px;border:0;padding:7px 0;text-align:right;overflow-wrap:anywhere}
+.dt td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;font-weight:600}
+.dt tr:hover td{background:none}
 </style></head><body>
 <section id="lg"><form id="f"><h1>Shop data</h1><p>Sign in with the same email and password you used on the iPad.</p>
 <input id="em" type="email" placeholder="Email" autocomplete="username" required>
@@ -172,7 +191,7 @@ body{user-select:auto;-webkit-user-select:auto;padding:env(safe-area-inset-top) 
 <div class="er" id="er"></div><button class="go" type="submit">Sign in</button></form></section>
 <div id="app" hidden>
 <div class="bar0"><h2 id="nm">Shop</h2><div class="r"><span class="pill on" id="ls">...</span><button id="so">Sign out</button></div></div>
-<div id="main"></div></div>
+<div id="main"></div><nav id="nv"></nav></div>
 <script src="cloud-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -266,24 +285,28 @@ function dview(){
    +head("Settings")+dtbl(["Setting","Value"],rows)}
  $("main").innerHTML=`<div class="set"><nav class="snav">${DSECS.map(x=>`<button class="${x[0]==DS?"act":""}" data-a="dsec" data-s="${x[0]}">${x[1]}</button>`).join("")}</nav><div>${out}</div></div>`}
 
+
 /* ===== sync ===== */
 firebase.initializeApp(FB_CONFIG);const auth=firebase.auth(),db=firebase.firestore();
 let subs=[],updated=0,have=0;
+const SH={ov:"Overview",sales:"Sales",ord:"Orders",menu:"Menu",tab:"Tables",usr:"Users",log:"Log",cfg:"Settings"},IC={ov:"📊",sales:"💰",ord:"🧾",menu:"☕",tab:"🪑",usr:"👥",log:"📜",cfg:"⚙️"};
 const wipe=o=>{for(const k in o)delete o[k]};
 function applyLive(x){let o={};try{o=JSON.parse(x.d||"{}")}catch(e){}
  T.splice(0,T.length,...(o.T||[]));M.splice(0,M.length,...(o.M||[]));RM.splice(0,RM.length,...(o.RM||[]));USERS.splice(0,USERS.length,...(o.USERS||[]));LOG.splice(0,LOG.length,...(o.LOG||[]));
  wipe(CAT);Object.assign(CAT,o.CAT||{});wipe(CFG);Object.assign(CFG,{name:"",cur:"DH"},o.CFG||{});updated=x.updated||0;have=1}
 function draw(){
  if($("app").hidden)return;
- const y=scrollY,sn=document.querySelector(".snav"),sx=sn?sn.scrollLeft:0;
+ const m=$("main"),y=m.scrollTop,sx=$("nv").scrollLeft;
  $("nm").textContent=CFG.name||"Shop";
  const age=updated?Math.round((Date.now()-updated)/1000):null,old=age===null||age>180;
  $("ls").className="pill "+(old?"off":"on");
- $("ls").textContent=age===null?"No data yet":old?"iPad last seen "+Math.round(age/60)+" min ago":"Live";
- if(!have){$("main").innerHTML='<p class="empty">Waiting for data from the iPad. Open the POS there and make sure the cloud button is green.</p>';return}
+ $("ls").textContent=age===null?"No data yet":old?"iPad off "+Math.round(age/60)+" min":"Live";
+ $("nv").innerHTML=DSECS.map(x=>`<button class="${x[0]==DS?"act":""}" data-s="${x[0]}"><i>${IC[x[0]]}</i>${SH[x[0]]}</button>`).join("");$("nv").scrollLeft=sx;
+ if(!have){m.innerHTML='<p class="empty">Waiting for data from the iPad. Open the POS there and make sure the cloud button is green.</p>';return}
  dview();
- const n2=document.querySelector(".snav");if(n2)n2.scrollLeft=sx;scrollTo(0,y)}
-$("main").onclick=e=>{const b=e.target.closest("[data-a=dsec]");if(b){DS=b.dataset.s;draw()}};
+ m.querySelectorAll(".dt").forEach(t=>{const h=[...t.querySelectorAll("th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{c.setAttribute("data-l",h[i]||"");if(h[i]=="#")c.hidden=true}))});
+ m.scrollTop=y}
+$("nv").onclick=e=>{const b=e.target.closest("button");if(b){DS=b.dataset.s;$("main").scrollTop=0;draw()}};
 $("f").onsubmit=e=>{e.preventDefault();$("er").textContent="";
  auth.signInWithEmailAndPassword($("em").value.trim(),$("pw").value).catch(x=>$("er").textContent=x.code=="auth/invalid-credential"?"Wrong email or password.":x.message)};
 $("so").onclick=()=>auth.signOut();
@@ -293,4 +316,5 @@ auth.onAuthStateChanged(u=>{subs.forEach(f=>f());subs=[];have=0;updated=0;$("lg"
  subs.push(b.collection("days").onSnapshot(q=>{const a=[];q.forEach(d=>a.push(...(d.data().sales||[])));a.sort((p,r)=>p.ts-r.ts);SALES=a;draw()}));
  draw()});
 setInterval(draw,20000);
+
 </script></body></html>
